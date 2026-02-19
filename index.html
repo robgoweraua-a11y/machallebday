@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machalle Gower - West Coast Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-teal: #004d4d;
+            --vibrant-coral: #ff6b5a;
+            --electric-cyan: #00d4ff;
+            --dark-slate: #0a1929;
+            --warm-sand: #f4e8d8;
+            --pure-white: #ffffff;
+            --rich-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-slate);
+            color: var(--pure-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated gradient background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--dark-slate) 0%, 
+                #0d3145 25%, 
+                #004d4d 50%, 
+                #0d3145 75%, 
+                var(--dark-slate) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Pattern overlay */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(0, 212, 255, 0.03) 35px, rgba(0, 212, 255, 0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(255, 107, 90, 0.02) 35px, rgba(255, 107, 90, 0.02) 70px);
+            z-index: -1;
+            animation: patternMove 40s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(70px, 70px); }
+        }
+
+        /* Floating shapes */
+        .float-shape {
+            position: fixed;
+            opacity: 0.08;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-shape:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--electric-cyan), var(--vibrant-coral));
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation-delay: 0s;
+        }
+
+        .float-shape:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--rich-gold), var(--vibrant-coral));
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            animation-delay: -7s;
+        }
+
+        .float-shape:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--electric-cyan), var(--deep-teal));
+            border-radius: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-40px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg);
+            }
+        }
+
+        /* Header banner with image */
+        .header-banner {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 500px;
+            max-height: 800px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .header-image.loaded {
+            opacity: 1;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 25, 41, 0.3) 0%,
+                rgba(10, 25, 41, 0.5) 50%,
+                rgba(10, 25, 41, 0.8) 100%
+            );
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--electric-cyan);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--pure-white) 0%, var(--electric-cyan) 50%, var(--vibrant-coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -3px;
+            animation: gradientText 8s ease infinite;
+            background-size: 200% 200%;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .heritage-line {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 400;
+            color: var(--warm-sand);
+            padding: 20px 40px;
+            border-left: 4px solid var(--vibrant-coral);
+            border-right: 4px solid var(--vibrant-coral);
+            display: inline-block;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* No image fallback */
+        .no-image-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d3145 0%, #004d4d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .no-image-fallback.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fallback-pattern {
+            font-size: 8rem;
+            opacity: 0.3;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+
+        /* Main content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .intro-section h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--electric-cyan);
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .intro-section p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.8;
+            color: var(--warm-sand);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accent-divider {
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--vibrant-coral), var(--electric-cyan), var(--rich-gold));
+            margin: 60px auto;
+            position: relative;
+        }
+
+        .accent-divider::before,
+        .accent-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: var(--vibrant-coral);
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .accent-divider::before { left: -20px; }
+        .accent-divider::after { right: -20px; }
+
+        /* Gallery section */
+        .gallery-section {
+            margin-top: 80px;
+            margin-bottom: 80px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #1a2634 0%, #243447 100%);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+            animation: fadeInScale 0.8s ease-out both;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.4);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(45deg, var(--vibrant-coral), var(--electric-cyan), var(--rich-gold), var(--vibrant-coral));
+            background-size: 300% 300%;
+            animation: borderGlow 4s ease infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            border-radius: 12px;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .gallery-photo.loaded {
+            opacity: 1;
+        }
+
+        .gallery-photo.error {
+            display: none;
+        }
+
+        .gallery-item:hover .gallery-photo {
+            transform: scale(1.05);
+        }
+
+        /* Photo placeholder for missing images */
+        .photo-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-cyan);
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .photo-placeholder.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .placeholder-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--electric-cyan), var(--vibrant-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .placeholder-text {
+            font-size: 0.9rem;
+            color: var(--warm-sand);
+            opacity: 0.7;
+        }
+
+        /* Countdown Timer Section */
+        .countdown-section {
+            max-width: 1200px;
+            margin: 100px auto 80px;
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 77, 77, 0.3), rgba(0, 212, 255, 0.1));
+            border-radius: 30px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--vibrant-coral), var(--electric-cyan), var(--rich-gold));
+        }
+
+        .countdown-title {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--electric-cyan);
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.8), rgba(0, 77, 77, 0.6));
+            border-radius: 20px;
+            padding: 30px 40px;
+            min-width: 140px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: countdownPulse 2s ease-in-out infinite;
+        }
+
+        .countdown-item:nth-child(1) { animation-delay: 0s; }
+        .countdown-item:nth-child(3) { animation-delay: 0.2s; }
+        .countdown-item:nth-child(5) { animation-delay: 0.4s; }
+        .countdown-item:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes countdownPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+            }
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.5);
+        }
+
+        .countdown-number {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--pure-white), var(--electric-cyan), var(--vibrant-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientText 8s ease infinite;
+            margin-bottom: 10px;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--warm-sand);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .countdown-separator {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            color: var(--electric-cyan);
+            opacity: 0.6;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.2; }
+        }
+
+        .countdown-date {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 500;
+            color: var(--vibrant-coral);
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        /* Celebration mode when countdown hits zero */
+        .countdown-section.celebration {
+            animation: celebrate 1s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% {
+                background: linear-gradient(135deg, rgba(0, 77, 77, 0.3), rgba(0, 212, 255, 0.1));
+            }
+            50% {
+                background: linear-gradient(135deg, rgba(255, 107, 90, 0.3), rgba(212, 175, 55, 0.2));
+            }
+        }
+
+        /* Quote section */
+        .quote-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(0, 77, 77, 0.2);
+            border-radius: 20px;
+            margin: 80px 0;
+            border: 2px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .quote-text {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--electric-cyan);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .quote-attribution {
+            font-size: 1.2rem;
+            color: var(--warm-sand);
+            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-divider {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--electric-cyan), transparent);
+            margin: 0 auto 30px;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            color: var(--warm-sand);
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--electric-cyan);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Loading message */
+        .loading-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 212, 255, 0.9);
+            color: var(--dark-slate);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .loading-message.show {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-banner {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .tagline {
+                letter-spacing: 3px;
+            }
+
+            .heritage-line {
+                padding: 15px 25px;
+            }
+
+            .main-content {
+                padding: 60px 20px;
+            }
+
+            .intro-section {
+                margin-bottom: 60px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .gallery-section {
+                margin-top: 60px;
+                margin-bottom: 60px;
+            }
+
+            .countdown-section {
+                padding: 60px 20px;
+                margin: 60px 20px 60px;
+            }
+
+            .countdown-container {
+                gap: 15px;
+            }
+
+            .countdown-item {
+                padding: 20px 25px;
+                min-width: 100px;
+            }
+
+            .countdown-separator {
+                display: none;
+            }
+
+            .countdown-date {
+                margin-top: 30px;
+            }
+
+            .quote-section {
+                padding: 60px 20px;
+                margin: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="pattern-overlay"></div>
+    <div class="float-shape"></div>
+    <div class="float-shape"></div>
+    <div class="float-shape"></div>
+
+    <div class="loading-message" id="loadingMessage">
+        Looking for header.jpg...
+    </div>
+
+    <!-- Header Banner Section -->
+    <header class="header-banner">
+        <div class="no-image-fallback" id="fallback">
+            <div class="fallback-pattern">🌲</div>
+        </div>
+        <img src="header.jpg" alt="Machalle Gower" class="header-image" id="headerImage">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <p class="tagline">West Coast Heritage</p>
+            <h1>MACHALLE<br>GOWER</h1>
+            <p class="heritage-line">Native Canadian • Pacific Northwest Spirit</p>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="intro-section">
+            <h2>Happy 51st Birthday Lovely Honey</h2>
+            <div class="accent-divider"></div>
+            <p>
+                You are the most beautiful, hi-so, sexy girl in the world. At 51 you still look HOT and I am the luckiest husband ever
+            </p>
+        </section>
+
+        <section class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="photo1.jpg" alt="Machalle" class="gallery-photo" data-photo="1">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo2.jpg" alt="Machalle" class="gallery-photo" data-photo="2">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo3.jpg" alt="Machalle" class="gallery-photo" data-photo="3">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo4.jpg" alt="Machalle" class="gallery-photo" data-photo="4">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo5.jpg" alt="Machalle" class="gallery-photo" data-photo="5">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo6.jpg" alt="Machalle" class="gallery-photo" data-photo="6">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Countdown Timer Section -->
+    <section class="countdown-section">
+        <h2 class="countdown-title">Time Until Your Special Day</h2>
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+        <p class="countdown-date">February 28, 2026 • Machalle's 51st Birthday</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-divider"></div>
+        <p class="footer-text">© 2026 Machalle Gower</p>
+    </footer>
+
+    <script>
+        // Automatically load header.jpg image
+        const headerImage = document.getElementById('headerImage');
+        const fallback = document.getElementById('fallback');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        // Show loading message
+        loadingMessage.classList.add('show');
+
+        // Function to test if image exists and load it
+        function loadHeaderImage() {
+            // Get the current page's directory
+            const currentPath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            
+            console.log('🔍 Searching for image...');
+            console.log('📍 Current page location:', window.location.href);
+            console.log('📂 Looking in directory:', currentPath);
+
+            // Try multiple possible image names and formats
+            const imageNames = [
+                'header.jpg',
+                'header.jpeg',
+                'header.JPG',
+                'header.JPEG',
+                'header.png',
+                'header.PNG',
+                'Header.jpg',
+                'Header.JPG'
+            ];
+
+            let currentIndex = 0;
+            let imageFound = false;
+
+            function tryNextImage() {
+                if (currentIndex >= imageNames.length) {
+                    if (!imageFound) {
+                        console.log('❌ No header image found after trying all variations');
+                        console.log('📋 Tried these filenames:', imageNames.join(', '));
+                        console.log('');
+                        console.log('💡 SOLUTION:');
+                        console.log('   1. Save your image as "header.jpg" (lowercase, no spaces)');
+                        console.log('   2. Place it in: ' + currentPath.replace('file:///', ''));
+                        console.log('   3. Refresh this page');
+                        
+                        fallback.classList.remove('hidden');
+                        headerImage.style.display = 'none';
+                        loadingMessage.textContent = '📁 Add header.jpg to same folder';
+                        loadingMessage.style.background = 'rgba(255, 107, 90, 0.9)';
+                        setTimeout(() => {
+                            loadingMessage.classList.remove('show');
+                        }, 5000);
+                    }
+                    return;
+                }
+
+                const imageName = imageNames[currentIndex];
+                console.log(`   Trying: ${imageName}...`);
+
+                const testImage = new Image();
+                
+                testImage.onload = function() {
+                    console.log(`✅ SUCCESS! Found: ${imageName}`);
+                    console.log(`   Full path: ${testImage.src}`);
+                    imageFound = true;
+                    headerImage.src = testImage.src;
+                    headerImage.classList.add('loaded');
+                    fallback.classList.add('hidden');
+                    loadingMessage.textContent = '✓ Image loaded!';
+                    loadingMessage.style.background = 'rgba(0, 255, 136, 0.9)';
+                    setTimeout(() => {
+                        loadingMessage.classList.remove('show');
+                    }, 2000);
+                };
+
+                testImage.onerror = function() {
+                    currentIndex++;
+                    tryNextImage();
+                };
+
+                testImage.src = imageName;
+            }
+
+            tryNextImage();
+        }
+
+        // Start loading process
+        loadHeaderImage();
+
+        // Load gallery photos
+        function loadGalleryPhotos() {
+            const galleryPhotos = document.querySelectorAll('.gallery-photo');
+            
+            galleryPhotos.forEach((img, index) => {
+                const photoNumber = index + 1;
+                const photoNames = [
+                    `photo${photoNumber}.jpg`,
+                    `photo${photoNumber}.jpeg`,
+                    `photo${photoNumber}.JPG`,
+                    `photo${photoNumber}.JPEG`,
+                    `photo${photoNumber}.png`,
+                    `photo${photoNumber}.PNG`
+                ];
+
+                let nameIndex = 0;
+                let photoFound = false;
+
+                // Create placeholder
+                const placeholder = document.createElement('div');
+                placeholder.className = 'photo-placeholder';
+                placeholder.innerHTML = `
+                    <div class="placeholder-number">0${photoNumber}</div>
+                    <div class="placeholder-text">Add photo${photoNumber}.jpg</div>
+                `;
+                img.parentElement.appendChild(placeholder);
+
+                function tryNextName() {
+                    if (nameIndex >= photoNames.length) {
+                        if (!photoFound) {
+                            console.log(`📷 Photo ${photoNumber}: Not found (tried ${photoNames[0]})`);
+                            img.classList.add('error');
+                        }
+                        return;
+                    }
+
+                    const testImage = new Image();
+                    testImage.onload = function() {
+                        console.log(`✅ Photo ${photoNumber}: Found ${photoNames[nameIndex]}`);
+                        photoFound = true;
+                        img.src = testImage.src;
+                        img.classList.add('loaded');
+                        placeholder.classList.add('hidden');
+                    };
+
+                    testImage.onerror = function() {
+                        nameIndex++;
+                        tryNextName();
+                    };
+
+                    testImage.src = photoNames[nameIndex];
+                }
+
+                tryNextName();
+            });
+        }
+
+        // Load gallery after a short delay
+        setTimeout(loadGalleryPhotos, 500);
+
+        // Countdown Timer
+        function updateCountdown() {
+            // Target date: February 28, 2026 at midnight
+            const targetDate = new Date('February 28, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Calculate time units
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Update the display
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+            // If countdown is finished
+            if (distance < 0) {
+                if (daysEl) daysEl.textContent = '00';
+                if (hoursEl) hoursEl.textContent = '00';
+                if (minutesEl) minutesEl.textContent = '00';
+                if (secondsEl) secondsEl.textContent = '00';
+                
+                const countdownSection = document.querySelector('.countdown-section');
+                if (countdownSection) {
+                    countdownSection.classList.add('celebration');
+                }
+                
+                const countdownTitle = document.querySelector('.countdown-title');
+                if (countdownTitle) {
+                    countdownTitle.textContent = '🎉 HAPPY BIRTHDAY MACHALLE! 🎉';
+                }
+                
+                console.log('🎂 HAPPY 51ST BIRTHDAY MACHALLE! 🎉');
+            }
+        }
+
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        console.log('⏰ Countdown timer is running until February 28, 2026');
+
+        // Smooth scroll functionality
+        document.getElementById('scrollIndicator')?.addEventListener('click', () => {
+            document.querySelector('.main-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Parallax effect for floating shapes
+        window.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.float-shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 20;
+                const xMove = (x - 0.5) * speed;
+                const yMove = (y - 0.5) * speed;
+                shape.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Console instructions
+        console.log(`
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║  🎨 HOW TO ADD YOUR PHOTOS:                                   ║
+║                                                                ║
+║  📸 HEADER BANNER:                                            ║
+║     Save as: header.jpg                                       ║
+║                                                                ║
+║  🎉 GALLERY PHOTOS (6 fun birthday photos):                   ║
+║     photo1.jpg                                                ║
+║     photo2.jpg                                                ║
+║     photo3.jpg                                                ║
+║     photo4.jpg                                                ║
+║     photo5.jpg                                                ║
+║     photo6.jpg                                                ║
+║                                                                ║
+║  📁 Place ALL 7 images in the same folder as this HTML:       ║
+║     📂 Your Folder                                            ║
+║        ├── machalle-profile.html                              ║
+║        ├── header.jpg                                         ║
+║        ├── photo1.jpg                                         ║
+║        ├── photo2.jpg                                         ║
+║        ├── photo3.jpg                                         ║
+║        ├── photo4.jpg                                         ║
+║        ├── photo5.jpg                                         ║
+║        └── photo6.jpg                                         ║
+║                                                                ║
+║  🔄 Refresh (F5) after adding photos!                         ║
+║                                                                ║
+║  💡 Also works with .png or .jpeg extensions                  ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>
